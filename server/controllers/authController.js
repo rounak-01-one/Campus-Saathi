@@ -100,6 +100,18 @@ const login = async (req, res, next) => {
       });
     }
 
+    // Auto-seed if database is completely empty (e.g. fresh Vercel / MongoDB Atlas deployment)
+    const userCount = await User.countDocuments();
+    if (userCount === 0) {
+      console.log('🌱 Empty database detected in login handler. Running auto-seeder...');
+      try {
+        const seed = require('../seed/seedData');
+        await seed();
+      } catch (seedErr) {
+        console.error('Auto-seed attempt failed:', seedErr.message);
+      }
+    }
+
     // Find user and explicitly select passwordHash (which is select: false by default)
     const user = await User.findOne({ email: email.toLowerCase().trim() })
       .select('+passwordHash')

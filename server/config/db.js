@@ -1,16 +1,54 @@
 const mongoose = require('mongoose');
 
-const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI, {
-      // These options are set by default in Mongoose 7+, listed for clarity
-    });
+/**
+ * Serverless-friendly Mongoose Connection Manager
+ * Caches connection across warm Vercel serverless function invocations
+ * and disables command buffering to prevent 10,000ms timeout hangs.
+ */
+let cached = global.mongoose;
 
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
-  } catch (error) {
-    console.error(`❌ MongoDB Connection Error: ${error.message}`);
-    // Exit process with failure — the server cannot run without a database
-    process.exit(1);
+if (!cached) {
+  cached = global.mongoose = { conn: null, promise: null };
+}
+
+// Disable buffering globally so queries fail fast with clear errors if DB is unreachable
+mongoose.set('bufferCommands', false);
+
+const connectDB = async () => {
+  // If already connected and ready, return existing connection
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return cached.conn;
+  }
+
+  const mongoUri = process.env.MONGO_URI;
+  if (!mongoUri) {
+    throw new Error('MONGO_URI is not defined in environment variables. Please add MONGO_URI in your Vercel Project Settings.');
+  }
+
+  if (!cached.promise) {
+    const opts = {
+      bufferCommands: false,
+      serverSelectionTimeoutMS: 6000, // Timeout after 6s rather than hanging indefinitely
+      socketTimeoutMS: 45000,
+      maxPoolSize: 10,
+    };
+
+    cached.promise = mongoose.connect(mongoUri, opts).then((mongooseInstance) => {
+      console.log(`✅ MongoDB Connected: ${mongooseInstance.connection.host}`);
+      return mongooseInstance;
+    }).catch((err) => {
+      cached.promise = null; // Reset promise so next request can retry
+      console.error(`❌ MongoDB Connection Error: ${err.message}`);
+      throw err;
+    });
+  }
+
+  try {
+    cached.conn = await cached.promise;
+    return cached.conn;
+  } catch (e) {
+    cached.promise = null;
+    throw e;
   }
 };
 

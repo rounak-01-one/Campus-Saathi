@@ -8,22 +8,22 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 
 // Models
-const User                 = require('../models/User');
-const Student              = require('../models/Student');
-const Subject              = require('../models/Subject');
-const Attendance           = require('../models/Attendance');
-const Marks                = require('../models/Marks');
-const Timetable            = require('../models/Timetable');
-const Assignment           = require('../models/Assignment');
+const User = require('../models/User');
+const Student = require('../models/Student');
+const Subject = require('../models/Subject');
+const Attendance = require('../models/Attendance');
+const Marks = require('../models/Marks');
+const Timetable = require('../models/Timetable');
+const Assignment = require('../models/Assignment');
 const AssignmentSubmission = require('../models/AssignmentSubmission');
-const Event                = require('../models/Event');
-const Notification         = require('../models/Notification');
-const Resource             = require('../models/Resource');
-const FAQ                  = require('../models/FAQ');
-const BusRoute             = require('../models/BusRoute');
-const Holiday              = require('../models/Holiday');
-const AdminSetting         = require('../models/AdminSetting');
-const SeniorTip            = require('../models/SeniorTip');
+const Event = require('../models/Event');
+const Notification = require('../models/Notification');
+const Resource = require('../models/Resource');
+const FAQ = require('../models/FAQ');
+const BusRoute = require('../models/BusRoute');
+const Holiday = require('../models/Holiday');
+const AdminSetting = require('../models/AdminSetting');
+const SeniorTip = require('../models/SeniorTip');
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 const rand = (min, max) => Math.round((Math.random() * (max - min) + min) * 10) / 10;
@@ -57,18 +57,18 @@ const SUBJECTS_DATA = [
 ];
 
 const STUDENTS_RAW = [
-  { studentId: 'CS2021001', name: 'Arjun Sharma',   email: 'arjun.sharma@campussaathi.edu',   branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 8.9, sgpa: 9.1, hostelName: 'Vivekananda Hostel' },
-  { studentId: 'CS2021002', name: 'Priya Verma',    email: 'priya.verma@campussaathi.edu',    branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 9.2, sgpa: 9.4, hostelName: '' },
-  { studentId: 'CS2021003', name: 'Rohit Gupta',    email: 'rohit.gupta@campussaathi.edu',    branch: 'CSE', year: 3, semester: 5, section: 'B', cgpa: 7.8, sgpa: 8.0, hostelName: 'Tagore Hostel' },
-  { studentId: 'CS2021004', name: 'Sneha Patel',    email: 'sneha.patel@campussaathi.edu',    branch: 'CSE', year: 3, semester: 5, section: 'B', cgpa: 8.5, sgpa: 8.7, hostelName: '' },
-  { studentId: 'CS2021005', name: 'Karan Mehta',    email: 'karan.mehta@campussaathi.edu',    branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 7.2, sgpa: 7.5, hostelName: 'Vivekananda Hostel' },
-  { studentId: 'EC2021001', name: 'Ananya Singh',   email: 'ananya.singh@campussaathi.edu',   branch: 'ECE', year: 3, semester: 5, section: 'A', cgpa: 8.1, sgpa: 8.3, hostelName: 'Saraswati Hostel' },
-  { studentId: 'EC2021002', name: 'Vikram Yadav',   email: 'vikram.yadav@campussaathi.edu',   branch: 'ECE', year: 3, semester: 5, section: 'A', cgpa: 7.6, sgpa: 7.9, hostelName: '' },
-  { studentId: 'ME2021001', name: 'Rahul Joshi',    email: 'rahul.joshi@campussaathi.edu',    branch: 'ME',  year: 3, semester: 5, section: 'A', cgpa: 7.4, sgpa: 7.6, hostelName: 'Tagore Hostel' },
-  { studentId: 'IT2021001', name: 'Divya Nair',     email: 'divya.nair@campussaathi.edu',     branch: 'IT',  year: 3, semester: 5, section: 'A', cgpa: 8.8, sgpa: 9.0, hostelName: 'Saraswati Hostel' },
-  { studentId: 'CS2021010', name: 'Aditya Kumar',   email: 'aditya.kumar@campussaathi.edu',   branch: 'CSE', year: 3, semester: 5, section: 'B', cgpa: 6.9, sgpa: 7.1, hostelName: '' },
+  { studentId: 'CS2021001', name: 'Arjun Sharma', email: 'arjun.sharma@campussaathi.edu', branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 8.9, sgpa: 9.1, hostelName: 'Vivekananda Hostel' },
+  { studentId: 'CS2021002', name: 'Priya Verma', email: 'priya.verma@campussaathi.edu', branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 9.2, sgpa: 9.4, hostelName: '' },
+  { studentId: 'CS2021003', name: 'Rohit Gupta', email: 'rohit.gupta@campussaathi.edu', branch: 'CSE', year: 3, semester: 5, section: 'B', cgpa: 7.8, sgpa: 8.0, hostelName: 'Tagore Hostel' },
+  { studentId: 'CS2021004', name: 'Sneha Patel', email: 'sneha.patel@campussaathi.edu', branch: 'CSE', year: 3, semester: 5, section: 'B', cgpa: 8.5, sgpa: 8.7, hostelName: '' },
+  { studentId: 'CS2021005', name: 'Karan Mehta', email: 'karan.mehta@campussaathi.edu', branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 7.2, sgpa: 7.5, hostelName: 'Vivekananda Hostel' },
+  { studentId: 'EC2021001', name: 'Ananya Singh', email: 'ananya.singh@campussaathi.edu', branch: 'ECE', year: 3, semester: 5, section: 'A', cgpa: 8.1, sgpa: 8.3, hostelName: 'Saraswati Hostel' },
+  { studentId: 'EC2021002', name: 'Vikram Yadav', email: 'vikram.yadav@campussaathi.edu', branch: 'ECE', year: 3, semester: 5, section: 'A', cgpa: 7.6, sgpa: 7.9, hostelName: '' },
+  { studentId: 'ME2021001', name: 'Rahul Joshi', email: 'rahul.joshi@campussaathi.edu', branch: 'ME', year: 3, semester: 5, section: 'A', cgpa: 7.4, sgpa: 7.6, hostelName: 'Tagore Hostel' },
+  { studentId: 'IT2021001', name: 'Divya Nair', email: 'divya.nair@campussaathi.edu', branch: 'IT', year: 3, semester: 5, section: 'A', cgpa: 8.8, sgpa: 9.0, hostelName: 'Saraswati Hostel' },
+  { studentId: 'CS2021010', name: 'Aditya Kumar', email: 'aditya.kumar@campussaathi.edu', branch: 'CSE', year: 3, semester: 5, section: 'B', cgpa: 6.9, sgpa: 7.1, hostelName: '' },
   // Demo student — always login with this
-  { studentId: 'CS2021099', name: 'Demo Student',   email: 'student@campussaathi.edu',        branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 8.4, sgpa: 8.6, hostelName: 'Vivekananda Hostel' },
+  { studentId: 'CS2021099', name: 'Demo Student', email: 'student@campussaathi.edu', branch: 'CSE', year: 3, semester: 5, section: 'A', cgpa: 8.4, sgpa: 8.6, hostelName: 'Vivekananda Hostel' },
 ];
 
 const BUS_ROUTES_DATA = [
@@ -203,7 +203,8 @@ const ADMIN_SETTINGS_DATA = [
 const seed = async () => {
   try {
     console.log('\n🌱 CampusSaathi Database Seeder Starting...\n');
-    await mongoose.connect(process.env.MONGO_URI);
+    const connectDB = require('../config/db');
+    await connectDB();
     console.log('✅ Connected to MongoDB\n');
 
     // ── 1. Admin Settings ──────────────────────────────────────────────────────
@@ -476,13 +477,32 @@ const seed = async () => {
     console.log(`   Admin   → ${process.env.ADMIN_EMAIL || 'admin@campussaathi.edu'} / AdminPassword123!`);
     console.log(`   Student → student@campussaathi.edu / StudentPassword123!\n`);
 
-    await mongoose.disconnect();
-    process.exit(0);
+    if (require.main === module) {
+      await mongoose.disconnect();
+      process.exit(0);
+    }
+    return {
+      success: true,
+      message: 'Database seeded successfully',
+      summary: {
+        users: await User.countDocuments(),
+        students: await Student.countDocuments(),
+        subjects: await Subject.countDocuments(),
+        attendance: await Attendance.countDocuments(),
+      },
+    };
   } catch (err) {
     console.error('\n❌ Seeder Error:', err.message);
-    await mongoose.disconnect();
-    process.exit(1);
+    if (require.main === module) {
+      await mongoose.disconnect();
+      process.exit(1);
+    }
+    throw err;
   }
 };
 
-seed();
+if (require.main === module) {
+  seed();
+}
+
+module.exports = seed;
