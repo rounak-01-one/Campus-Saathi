@@ -1,0 +1,17 @@
+{
+  "name": "campussaathi",
+  "version": "1.0.0",
+  "description": "CampusSaathi - AI-Powered College Campus Assistant (Monorepo root)",
+  "scripts": {
+    "install:server": "cd server && npm install",
+    "install:client": "cd client && npm install",
+    "install:all": "npm run install:server && npm run install:client",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "seed": "cd server && npm run seed",
+    "build:client": "cd client && npm run build"
+  },
+  "keywords": ["campussaathi", "mern", "ai", "college"],
+  "author": "CampusSaathi Team",
+  "license": "MIT"
+}
