@@ -3,8 +3,9 @@
 > **Project**: CampusSaathi — AI-Powered College Campus Assistant & ERP Platform  
 > **Development Methodology**: Spec-Driven Development (SDD) with Human-in-the-Loop Verification  
 > **Repository Root**: `C:\Users\priyanshu kumar\.gemini\antigravity\scratch\CampusSaathi`  
-> **Current Status**: **Fully Built, Tested & Verified (Phases 0–7 Complete)**  
-> **Active Environment**: Express Server (`http://localhost:5000`) | Vite Client (`http://localhost:5173`) | MongoDB (`mongodb://localhost:27017/campussaathi`)
+> **Current Status**: **Fully Built, Tested & Deployed in Production**  
+> **Live Production URL**: [https://campus-saathi-one.vercel.app/](https://campus-saathi-one.vercel.app/)  
+> **Active Environment**: Express Server (`http://localhost:5000`) | Vite Client (`http://localhost:5173`) | MongoDB Atlas / Local (`mongodb://localhost:27017/campussaathi`)
 
 ---
 
