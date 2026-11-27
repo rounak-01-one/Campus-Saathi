@@ -25,6 +25,17 @@ const connectDB = async () => {
     throw new Error('MONGO_URI is not defined in environment variables. Please add MONGO_URI in your Vercel Project Settings.');
   }
 
+  // Detect when localhost/127.0.0.1 is mistakenly used in cloud deployment
+  if (
+    (process.env.VERCEL || process.env.NODE_ENV === 'production') &&
+    (mongoUri.includes('localhost') || mongoUri.includes('127.0.0.1'))
+  ) {
+    throw new Error(
+      'Invalid MONGO_URI on Vercel: localhost (127.0.0.1:27017) only works on your local computer. ' +
+      'On Vercel, you must configure a cloud database from MongoDB Atlas (mongodb+srv://<user>:<password>@cluster0.mongodb.net/campussaathi?retryWrites=true&w=majority).'
+    );
+  }
+
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
